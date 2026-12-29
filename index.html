@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEYPAX GOLD | Bitcoin Intelligence</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080a0e;color:#eee;font-family:Arial,sans-serif}
+header{padding:22px 18px;border-bottom:1px solid #302719}
+.logo{color:#dfb85c;font-size:21px;font-weight:bold}
+nav{margin-top:18px;display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#bbb;text-decoration:none;font-size:13px}
+main{padding:20px 16px;max-width:850px;margin:auto}
+.hero{padding:35px 20px;background:linear-gradient(135deg,#211b10,#10131b);border:1px solid #80632e;border-radius:14px}
+.hero small{color:#dcb65b;letter-spacing:2px}
+h1{color:#e6c16b;font-size:29px;margin:17px 0}
+p{color:#aaa;line-height:1.7;font-size:14px}
+.section{margin-top:28px}
+h2{color:#dfb85c;font-size:19px;margin-bottom:15px}
+.card{background:#141821;border:1px solid #292e38;padding:19px;border-radius:12px;margin-bottom:12px}
+.price{font-size:30px;font-weight:bold;margin:13px 0}
+button{background:#d6ad50;color:#111;border:0;border-radius:7px;padding:12px 18px;font-weight:bold;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card h3{color:#dfb85c;margin-bottom:10px;font-size:15px}
+iframe{width:100%;height:390px;border:0;border-radius:10px}
+footer{text-align:center;padding:30px 15px;border-top:1px solid #302719;color:#999;font-size:12px;margin-top:35px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">PEYPAX GOLD</div>
+<nav>
+<a href="#market">MARKET</a>
+<a href="#chart">CHART</a>
+<a href="#research">RESEARCH</a>
+<a href="#academy">ACADEMY</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<small>BITCOIN INTELLIGENCE CENTER</small>
+<h1>RESEARCH THE FUTURE.</h1>
+<p>
+Membangun pemahaman tentang Bitcoin,
+teknologi blockchain, ekonomi global,
+dan masa depan aset digital.
+</p>
+</section>
+
+<section class="section" id="market">
+<h2>BITCOIN MARKET</h2>
+<div class="card">
+<p>BITCOIN / USD</p>
+<div class="price" id="price">Memuat data...</div>
+<p id="change">Menghubungkan pasar...</p>
+<button onclick="loadBTC()">REFRESH DATA</button>
+</div>
+</section>
+
+<section class="section" id="chart">
+<h2>BITCOIN LIVE CHART</h2>
+<div class="card" style="padding:5px">
+<iframe src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=D&theme=dark&style=1&locale=id&hide_top_toolbar=1&allow_symbol_change=1"></iframe>
+</div>
+</section>
+
+<section class="section" id="research">
+<h2>RESEARCH CENTER</h2>
+<div class="grid">
+<div class="card">
+<h3>BITCOIN</h3>
+<p>Sejarah, fundamental dan teknologi BTC.</p>
+</div>
+<div class="card">
+<h3>GLOBAL ECONOMY</h3>
+<p>Inflasi, kebijakan moneter dan ekonomi dunia.</p>
+</div>
+<div class="card">
+<h3>FIBONACCI CYCLE</h3>
+<p>Penelitian siklus waktu Bitcoin.</p>
+</div>
+<div class="card">
+<h3>FUTURE 2030</h3>
+<p>Adopsi Bitcoin dan masa depan aset digital.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="academy">
+<h2>BITCOIN ACADEMY</h2>
+<div class="card">
+<h3>Belajar Bitcoin dari Dasar</h3>
+<p>Pelajari blockchain, wallet, keamanan, investasi dan manajemen risiko.</p>
+</div>
+</section>
+</main>
+
+<footer>
+PEYPAX GOLD © 2026<br><br>
+BITCOIN INTELLIGENCE & RESEARCH<br>
+Independent Research & Education
+</footer>
+
+<script>
+async function loadBTC(){
+const p=document.getElementById("price");
+const c=document.getElementById("change");
+p.innerText="Memuat...";
+try{
+const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true");
+if(!r.ok)throw Error("API");
+const d=await r.json();
+p.innerText="$"+d.bitcoin.usd.toLocaleString("en-US");
+const n=d.bitcoin.usd_24h_change;
+c.innerText=(n>=0?"+":"")+n.toFixed(2)+"% dalam 24 jam";
+}catch(e){
+p.innerText="Data tidak tersedia";
+c.innerText="Coba refresh kembali.";
+}
+}
+loadBTC();
+</script>
+</body>
+</html>
